@@ -2,14 +2,7 @@ import "./style.css";
 import type { Produit, LignePanier, Tri } from "./types.ts";
 import { catalogue } from "./catalogue.ts";
 import { formatPrix, estTri, trierProduits } from "./outils.ts";
-import {
-  ajouterAuPanier,
-  changerQuantite,
-  retirerDuPanier,
-  nombreArticles,
-  totalPanier,
-  quantiteDans,
-} from "./panier.ts";
+import { ajouterAuPanier,changerQuantite,retirerDuPanier,nombreArticles,quantiteDans,codeValide,resumeCommande,} from "./panier.ts";
 
 function trouver<T extends HTMLElement>(selecteur: string): T {
   const element = document.querySelector<T>(selecteur);
@@ -28,9 +21,16 @@ const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
 const choixTri = trouver<HTMLSelectElement>("#tri");
 const messageVide = trouver<HTMLParagraphElement>("#panier-vide");
 const boutonVider = trouver<HTMLButtonElement>("#vider");
+const formulairePromo = trouver<HTMLFormElement>("#formulaire-promo");
+const champCode = trouver<HTMLInputElement>("#code-promo");
+const messagePromo = trouver<HTMLParagraphElement>("#message-promo");
+const zoneSousTotal = trouver<HTMLSpanElement>("#sous-total");
+const zoneRemise = trouver<HTMLSpanElement>("#remise");
+const zoneLivraison = trouver<HTMLSpanElement>("#livraison");
 
 let panier: LignePanier[] = [];
 let tri: Tri = "aucun";
+let codePromo = "";
 
 function creerCarte(produit: Produit): HTMLElement {
   const carte = document.createElement("article");
@@ -126,10 +126,15 @@ function creerLignePanier(ligne: LignePanier): HTMLLIElement {
 function afficherPanier(): void {
   afficherCatalogue();
   listePanier.replaceChildren(...panier.map(creerLignePanier));
-  zoneTotal.textContent = formatPrix(totalPanier(panier));
   compteur.textContent = String(nombreArticles(panier));
   messageVide.hidden = panier.length > 0;
   boutonVider.disabled = panier.length === 0;
+
+  const resume = resumeCommande(panier, codePromo);
+  zoneSousTotal.textContent = formatPrix(resume.sousTotal);
+  zoneRemise.textContent = formatPrix(resume.remise);
+  zoneLivraison.textContent = resume.livraison === 0 ? "Offerte" : formatPrix(resume.livraison);
+  zoneTotal.textContent = formatPrix(resume.total);
 }
 
 champRecherche.addEventListener("input", afficherCatalogue);
@@ -145,6 +150,14 @@ boutonVider.addEventListener("click", () => {
     panier = [];
     afficherPanier();
   }
+});
+formulairePromo.addEventListener("submit", (evenement) => {
+  evenement.preventDefault();
+  codePromo = champCode.value;
+  messagePromo.textContent = codeValide(codePromo)
+    ? "Code TERANGA10 appliqué : 10 % de remise."
+    : "Code inconnu.";
+  afficherPanier();
 });
 
 afficherPanier();

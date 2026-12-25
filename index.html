@@ -30,7 +30,7 @@
       </div>
       <div id="catalogue" class="grille"></div>
     </section>
-    
+
     <select id="tri">
       <option value="aucun">Ordre du catalogue</option>
       <option value="prix-croissant">Prix croissant</option>
@@ -41,9 +41,20 @@
     <aside class="panier">
       <h2>Mon panier</h2>
       <p id="panier-vide">Votre panier est vide.</p>
-      <button id="vider" type="button">Vider le panier</button>
       <ul id="lignes-panier"></ul>
+
+      <form id="formulaire-promo">
+        <label for="code-promo">Code promo</label>
+        <input id="code-promo" type="text" />
+        <button type="submit">Appliquer</button>
+      </form>
+      <p id="message-promo"></p>
+
+      <p>Sous-total : <span id="sous-total"></span></p>
+      <p>Remise : <span id="remise"></span></p>
+      <p>Livraison : <span id="livraison"></span></p>
       <p class="total">Total : <strong id="total">0 F CFA</strong></p>
+      <button id="vider" type="button">Vider le panier</button>
     </aside>
   </main>
 
