@@ -1,8 +1,15 @@
 import "./style.css";
-import type { Produit, LignePanier } from "./types.ts";
+import type { Produit, LignePanier, Tri } from "./types.ts";
 import { catalogue } from "./catalogue.ts";
-import { formatPrix } from "./outils.ts";
-import {ajouterAuPanier, changerQuantite , retirerDuPanier, nombreArticles, totalPanier, quantiteDans,} from "./panier.ts";
+import { formatPrix, estTri, trierProduits } from "./outils.ts";
+import {
+  ajouterAuPanier,
+  changerQuantite,
+  retirerDuPanier,
+  nombreArticles,
+  totalPanier,
+  quantiteDans,
+} from "./panier.ts";
 
 function trouver<T extends HTMLElement>(selecteur: string): T {
   const element = document.querySelector<T>(selecteur);
@@ -18,10 +25,12 @@ const zoneTotal = trouver<HTMLElement>("#total");
 const compteur = trouver<HTMLSpanElement>("#compteur");
 const champRecherche = trouver<HTMLInputElement>("#recherche");
 const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
+const choixTri = trouver<HTMLSelectElement>("#tri");
 const messageVide = trouver<HTMLParagraphElement>("#panier-vide");
 const boutonVider = trouver<HTMLButtonElement>("#vider");
 
 let panier: LignePanier[] = [];
+let tri: Tri = "aucun";
 
 function creerCarte(produit: Produit): HTMLElement {
   const carte = document.createElement("article");
@@ -73,7 +82,7 @@ function produitsAffiches(): Produit[] {
 }
 
 function afficherCatalogue(): void {
-  const produits = produitsAffiches();
+  const produits = trierProduits(produitsAffiches(), tri);
   if (produits.length === 0) {
     const message = document.createElement("p");
     message.textContent = "Aucun produit ne correspond à votre recherche.";
@@ -125,6 +134,12 @@ function afficherPanier(): void {
 
 champRecherche.addEventListener("input", afficherCatalogue);
 filtreCategorie.addEventListener("change", afficherCatalogue);
+choixTri.addEventListener("change", () => {
+  if (estTri(choixTri.value)) {
+    tri = choixTri.value;
+    afficherCatalogue();
+  }
+});
 boutonVider.addEventListener("click", () => {
   if (confirm("Vider le panier ?")) {
     panier = [];
