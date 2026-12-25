@@ -5,12 +5,10 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini-boutique </title>
+  <title>Mini-boutique</title>
 </head>
 
 <body>
-  <!-- <div id="app"></div> -->
-
   <header class="entete">
     <h1>Mini-boutique</h1>
     <p>Panier : <span id="compteur">0</span> article(s)</p>
@@ -27,16 +25,15 @@
           <option value="accessoires">Accessoires</option>
           <option value="maison">Maison</option>
         </select>
+        <select id="tri">
+          <option value="aucun">Ordre du catalogue</option>
+          <option value="prix-croissant">Prix croissant</option>
+          <option value="prix-decroissant">Prix décroissant</option>
+          <option value="nom">Nom (A à Z)</option>
+        </select>
       </div>
       <div id="catalogue" class="grille"></div>
     </section>
-
-    <select id="tri">
-      <option value="aucun">Ordre du catalogue</option>
-      <option value="prix-croissant">Prix croissant</option>
-      <option value="prix-decroissant">Prix décroissant</option>
-      <option value="nom">Nom (A à Z)</option>
-    </select>
 
     <aside class="panier">
       <h2>Mon panier</h2>
@@ -57,8 +54,6 @@
       <button id="vider" type="button">Vider le panier</button>
     </aside>
   </main>
-
-
 
   <script type="module" src="/src/main.ts"></script>
 </body>
